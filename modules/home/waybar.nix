@@ -17,7 +17,6 @@ _: {
           "pulseaudio"
           "network"
           "temperature"
-          "battery"
           "clock"
         ];
         "hyprland/window" = {
@@ -62,24 +61,6 @@ _: {
             ""
           ];
         };
-        battery = {
-          states = {
-            warning = 30;
-            critical = 15;
-          };
-          format = "{icon}  {capacity}%";
-          format-full = "{icon}  {capacity}%";
-          format-charging = "  {capacity}%";
-          format-plugged = "  {capacity}%";
-          format-alt = "{time} {icon}";
-          format-icons = [
-            ""
-            ""
-            ""
-            ""
-            ""
-          ];
-        };
         network = {
           format-wifi = "  {signalStrength}%";
           format-ethernet = "{cidr} ";
@@ -116,16 +97,14 @@ _: {
       @define-color flamingo #f0c6c6;
       @define-color maroon #ee99a0;
       @define-color yellow #eed49f;
-      @define-color green #a6da95;
       @define-color sky #91d7e3;
-      @define-color sapphire #7dc4e4;
       @define-color lavender #b7bdf8;
       @define-color text #cad3f5;
       @define-color surface2 #5b6078;
       @define-color base #24273a;
 
       * {
-        font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+        font-family: "0xProto Nerd Font", sans-serif;
         font-size: 16px;
       }
       window#waybar {
@@ -170,7 +149,6 @@ _: {
         box-shadow: inset 0 -3px #ffffff;
       }
       #clock,
-      #battery,
       #cpu,
       #memory,
       #temperature,
@@ -186,9 +164,6 @@ _: {
       }
       #temperature {
         color: @sky;
-      }
-      #battery {
-        color: @green;
       }
       #clock {
         color: @flamingo;
@@ -210,25 +185,6 @@ _: {
       }
       .modules-center {
         padding: 0 10px;
-      }
-      #battery.charging,
-      #battery.plugged {
-        color: @sapphire;
-      }
-      @keyframes blink {
-        to {
-          color: #000000;
-        }
-      }
-      /* Using steps() instead of linear as a timing function to limit cpu usage */
-      #battery.critical:not(.charging) {
-        background-color: #f53c3c;
-        color: #ffffff;
-        animation-name: blink;
-        animation-duration: 0.5s;
-        animation-timing-function: steps(12);
-        animation-iteration-count: infinite;
-        animation-direction: alternate;
       }
       label:focus {
         background-color: #000000;

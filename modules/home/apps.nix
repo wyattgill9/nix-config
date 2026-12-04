@@ -22,7 +22,17 @@
     pkgs.google-chrome
     pkgs.firefox
 
-    pkgs.discord-canary
+    # Temporary: remove once nixos-unstable has the fix for nixpkgs #587050
+    (pkgs.discord-canary.override {
+      unwrappedDiscord = pkgs.discord-canary.unwrappedDiscord.overrideAttrs (old: {
+        postInstall =
+          (old.postInstall or "")
+          + ''
+            sed -i "1s|{|{\"disableUpdater\": true, \"localModulesRoot\": \"$out/opt/DiscordCanary/modules\",|" \
+              $out/opt/DiscordCanary/resources/build_info.json
+          '';
+      });
+    })
     pkgs.element-desktop
     pkgs.zoom-us
     pkgs.slack

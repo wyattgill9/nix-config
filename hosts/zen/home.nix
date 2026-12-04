@@ -1,20 +1,14 @@
-{
-  homeDirectory,
-  username,
-  ...
-}: {
+_: {
   imports = [
     ../../modules/home
   ];
 
   home = {
-    inherit username homeDirectory;
     stateVersion = "24.05";
     preferXdgDirectories = true;
   };
 
   systemd.user.startServices = "sd-switch";
-  programs.home-manager.enable = true;
 
   xdg = {
     enable = true;
@@ -30,7 +24,8 @@
     QT_IM_MODULE = "fcitx";
     XMODIFIERS = "@im=fcitx";
 
-    QT_QPA_PLATFORM = "wayland";
-    GDK_BACKEND = "wayland";
+    # Fall back to XWayland for apps without a Wayland backend.
+    QT_QPA_PLATFORM = "wayland;xcb";
+    GDK_BACKEND = "wayland,x11";
   };
 }

@@ -3,125 +3,102 @@ _: {
     enable = true;
     package = null;
     portalPackage = null;
-    configType = "hyprlang";
+    configType = "lua";
     extraConfig = ''
-      $fileManager = thunar
-      $mainMod     = SUPER
-      $menu        = rofi -show drun -theme ~/.config/rofi/config.rasi
-      $terminal    = ghostty
+      local fileManager = "thunar"
+      local mainMod     = "SUPER"
+      local menu        = "rofi -show drun -theme ~/.config/rofi/config.rasi"
+      local terminal    = "ghostty"
+      local screen      = "desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686"
 
-      monitor = desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686, 1920x1080@240, 1440x740, 1
+      hl.monitor({ output = screen, mode = "1920x1080@240", position = "1440x740", scale = 1 })
 
-      env = XCURSOR_THEME,Adwaita
-      env = XCURSOR_SIZE,32
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("awww-daemon")
+        hl.exec_cmd("waybar")
+        hl.exec_cmd("fcitx5 -d")
+        hl.exec_cmd("lxqt-policykit-agent")
+      end)
 
-      exec-once = wl-paste --type text  --watch cliphist store
-      exec-once = wl-paste --type image --watch cliphist store
-      exec-once = awww-daemon
-      exec-once = waybar
-      exec-once = hyprctl setcursor Adwaita 24
-      exec-once = fcitx5 -d
-      exec-once = lxqt-policykit-agent
+      for i = 1, 6 do
+        hl.workspace_rule({ workspace = tostring(i), monitor = screen })
+        hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+        hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+      end
+      hl.workspace_rule({ workspace = "7", monitor = "HDMI-A-1", default = true })
 
-      workspace = 1, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 2, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 3, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 4, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 5, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 6, monitor:desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686
-      workspace = 7, monitor:HDMI-A-1, default:true
+      hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(menu))
+      hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+      hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+      hl.bind(mainMod .. " + C", hl.dsp.window.close())
+      hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+      hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+      hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
+      hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+      hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
+      hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
+      hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
+      hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+      hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
+      hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+      hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+      hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
-      bind = $mainMod SHIFT, Z, exec, $menu
-      bind = $mainMod, Q, exec, $terminal
-      bind = $mainMod, E, exec, $fileManager
-      bind = $mainMod, C, killactive
-      bind = $mainMod, F, fullscreen
-      bind = $mainMod, V, togglefloating
-      bind = $mainMod, H, movefocus, l
-      bind = $mainMod, L, movefocus, r
-      bind = $mainMod, K, movefocus, u
-      bind = $mainMod, J, movefocus, d
-      bind = $mainMod, left, movefocus, l
-      bind = $mainMod, right, movefocus, r
-      bind = $mainMod, up, movefocus, u
-      bind = $mainMod, down, movefocus, d
-      bind = $mainMod, 1, workspace, 1
-      bind = $mainMod SHIFT, 1, movetoworkspace, 1
-      bind = $mainMod, 2, workspace, 2
-      bind = $mainMod SHIFT, 2, movetoworkspace, 2
-      bind = $mainMod, 3, workspace, 3
-      bind = $mainMod SHIFT, 3, movetoworkspace, 3
-      bind = $mainMod, 4, workspace, 4
-      bind = $mainMod SHIFT, 4, movetoworkspace, 4
-      bind = $mainMod, 5, workspace, 5
-      bind = $mainMod SHIFT, 5, movetoworkspace, 5
-      bind = $mainMod, 6, workspace, 6
-      bind = $mainMod SHIFT, 6, movetoworkspace, 6
-      bind = $mainMod, S, togglespecialworkspace, magic
-      bind = $mainMod SHIFT, S, movetoworkspace, special:magic
+      hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+      hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-      bindm = $mainMod, mouse:272, movewindow
-      bindm = $mainMod, mouse:273, resizewindow
+      hl.config({
+        general = {
+          border_size = 2,
+          gaps_in = 5,
+          gaps_out = 20,
+          layout = "dwindle",
+          col = {
+            active_border = { colors = { "rgba(6a6e80ff)", "rgba(8bc1e5ee)" }, angle = 45 },
+            inactive_border = "rgba(1b1b2caa)",
+          },
+        },
+        input = {
+          follow_mouse = 1,
+          sensitivity = 0,
+          accel_profile = "flat",
+          touchpad = { natural_scroll = false },
+        },
+        decoration = {
+          active_opacity = 1.0,
+          blur = { enabled = true, passes = 1, size = 5, vibrancy = 0.2 },
+        },
+        animations = { enabled = true },
+      })
 
-      general {
-          border_size = 2
-          gaps_in = 5
-          gaps_out = 20
-          layout = dwindle
-          col.active_border = rgba(6a6e80ff) rgba(8bc1e5ee) 45deg
-          col.inactive_border = rgba(1b1b2caa)
-      }
+      hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+      hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
+      hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
+      hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0 } } })
+      hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
-      input {
-          follow_mouse = 1
-          sensitivity = 0
-          accel_profile = flat
-          touchpad {
-              natural_scroll = false
-          }
-      }
+      hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
+      hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+      hl.animation({ leaf = "windows", enabled = true, speed = 4.79, bezier = "easeOutQuint" })
+      hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, bezier = "easeOutQuint", style = "popin 87%" })
+      hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+      hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
+      hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+      hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
+      hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+      hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
+      hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
+      hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
+      hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
+      hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+      hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
+      hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 
-      decoration {
-          active_opacity = 1.0
-          blur {
-              enabled = true
-              passes = 1
-              size = 5
-              vibrancy = 0.2
-          }
-      }
-
-      animations {
-          enabled = true
-
-          bezier = easeOutQuint,0.23,1,0.32,1
-          bezier = easeInOutCubic,0.65,0.05,0.36,1
-          bezier = linear,0,0,1,1
-          bezier = almostLinear,0.5,0.5,0.75,1.0
-          bezier = quick,0.15,0,0.1,1
-
-          animation = global, 1, 10, default
-          animation = border, 1, 5.39, easeOutQuint
-          animation = windows, 1, 4.79, easeOutQuint
-          animation = windowsIn, 1, 4.1, easeOutQuint, popin 87%
-          animation = windowsOut, 1, 1.49, linear, popin 87%
-          animation = fadeIn, 1, 1.73, almostLinear
-          animation = fadeOut, 1, 1.46, almostLinear
-          animation = fade, 1, 3.03, quick
-          animation = layers, 1, 3.81, easeOutQuint
-          animation = layersIn, 1, 4, easeOutQuint, fade
-          animation = layersOut, 1, 1.5, linear, fade
-          animation = fadeLayersIn, 1, 1.79, almostLinear
-          animation = fadeLayersOut, 1, 1.39, almostLinear
-          animation = workspaces, 1, 1.94, almostLinear, fade
-          animation = workspacesIn, 1, 1.21, almostLinear, fade
-          animation = workspacesOut, 1, 1.94, almostLinear, fade
-      }
-
-      layerrule = no_anim on, match:namespace Waycast
-
-      windowrule = suppress_event maximize, match:class .*
-      windowrule = no_focus on, match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false
+      hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
+      hl.window_rule({
+        match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+        no_focus = true,
+      })
     '';
   };
 }

@@ -1,9 +1,7 @@
 {
   email,
   fullName,
-  homeDirectory,
   inputs,
-  nixpkgsConfig,
   pkgs,
   username,
   ...
@@ -14,23 +12,14 @@
     ../../modules/nixos
     inputs.disko.nixosModules.disko
     inputs.home-manager.nixosModules.home-manager
-    inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
 
-  nixpkgs.config = nixpkgsConfig;
+  nixpkgs.config.allowUnfree = true;
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = {
-      inherit
-        email
-        fullName
-        homeDirectory
-        inputs
-        username
-        ;
-    };
+    extraSpecialArgs = {inherit email fullName inputs;};
     users.${username} = import ./home.nix;
   };
 
@@ -38,12 +27,10 @@
     isNormalUser = true;
     description = fullName;
     extraGroups = [
-      "libvirtd"
       "networkmanager"
       "wheel"
       "kvm"
       "input"
-      "seat"
     ];
     shell = pkgs.fish;
 

@@ -1,4 +1,5 @@
 {username, ...}: {
+  # Only non-default values; syncookies, icmp broadcast/bogus-error ignores are kernel defaults.
   boot.kernel.sysctl = {
     "kernel.dmesg_restrict" = 1;
     "kernel.kptr_restrict" = 2;
@@ -10,9 +11,6 @@
     "net.ipv4.conf.default.accept_redirects" = 0;
     "net.ipv4.conf.default.rp_filter" = 1;
     "net.ipv4.conf.default.send_redirects" = 0;
-    "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
-    "net.ipv4.icmp_ignore_bogus_error_responses" = 1;
-    "net.ipv4.tcp_syncookies" = 1;
     "net.ipv6.conf.all.accept_redirects" = 0;
     "net.ipv6.conf.default.accept_redirects" = 0;
   };
@@ -25,9 +23,9 @@
   services = {
     fail2ban.enable = true;
 
+    # openFirewall (default) opens 22.
     openssh = {
       enable = true;
-      openFirewall = false;
       settings = {
         AllowUsers = [username];
         KbdInteractiveAuthentication = false;

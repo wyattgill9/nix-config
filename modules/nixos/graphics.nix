@@ -1,17 +1,7 @@
 {pkgs, ...}: {
-  hardware = {
-    graphics = {
-      enable = true;
-      extraPackages = [
-        pkgs.libvdpau-va-gl
-        pkgs.libva-vdpau-driver
-        pkgs.mesa.opencl
-      ];
-    };
-
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-    };
+  # radeonsi in mesa already provides VA-API and VDPAU natively.
+  hardware.graphics = {
+    enable = true;
+    extraPackages = [pkgs.mesa.opencl];
   };
 }

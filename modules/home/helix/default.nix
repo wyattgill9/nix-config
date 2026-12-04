@@ -1,5 +1,8 @@
 {pkgs, ...}: {
-  programs.helix.enable = true;
+  programs.helix = {
+    enable = true;
+    defaultEditor = true;
+  };
 
   home = {
     packages = [

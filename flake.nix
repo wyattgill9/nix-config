@@ -20,6 +20,8 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No nixpkgs follows: its overlays.pinned builds against the flake's own nixpkgs anyway.
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

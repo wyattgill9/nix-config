@@ -13,7 +13,7 @@
     };
     # No nixpkgs follows on the hypr inputs: keeps hyprland.cachix.org hits.
     hyprnix.url = "github:hyprwm/hyprnix";
-    # ponytail: not in hyprnix yet; move to hyprnix.packages once it lands there.
+    # Not in hyprnix yet (hyprwm/hyprnix#13); move to hyprnix.packages once it lands.
     hyprscreenshot.url = "github:hyprwm/hyprscreenshot";
     llm-agents = {
       url = "github:numtide/llm-agents.nix";

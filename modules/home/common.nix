@@ -39,10 +39,10 @@ in {
   };
 
   home.packages = [
-    hypr.hyprpwcenter
     inputs.hyprscreenshot.packages.${system}.hyprscreenshot
     pkgs.libnotify
     pkgs.networkmanagerapplet
+    pkgs.pavucontrol
     pkgs.wl-clipboard
   ];
 }

@@ -98,7 +98,6 @@ _: {
       @define-color maroon #ee99a0;
       @define-color yellow #eed49f;
       @define-color sky #91d7e3;
-      @define-color lavender #b7bdf8;
       @define-color text #cad3f5;
       @define-color surface2 #5b6078;
       @define-color base #24273a;
@@ -125,7 +124,6 @@ _: {
         background: inherit;
         box-shadow: inset 0 -3px #ffffff;
       }
-      /* you can set a style on hover for any module like this */
       #pulseaudio:hover {
         background-color: @surface2;
       }
@@ -137,20 +135,10 @@ _: {
       #workspaces button:hover {
         background: rgba(0, 0, 0, 0.2);
       }
-      #workspaces button.focused {
-        background-color: @lavender;
-        box-shadow: inset 0 -3px #ffffff;
-      }
       #workspaces button.urgent {
         background-color: #eb4d4b;
       }
-      #mode {
-        background-color: #64727D;
-        box-shadow: inset 0 -3px #ffffff;
-      }
       #clock,
-      #cpu,
-      #memory,
       #temperature,
       #network,
       #pulseaudio {

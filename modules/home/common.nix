@@ -2,7 +2,10 @@
   inputs,
   pkgs,
   ...
-}: {
+}: let
+  inherit (pkgs.stdenv.hostPlatform) system;
+  hypr = inputs.hyprnix.packages.${system};
+in {
   # Sets XCURSOR_THEME/XCURSOR_SIZE for the session, which Hyprland inherits.
   home.pointerCursor = {
     enable = true;
@@ -13,12 +16,33 @@
 
   services.dunst.enable = true;
 
+  # These run as user services under hyprland-session.target, not exec-once.
+  services.hyprpaper = {
+    enable = true;
+    package = hypr.hyprpaper;
+    settings.wallpaper = [
+      {
+        monitor = "";
+        path = "${../../wallpapers/nix-snowflake.png}";
+      }
+    ];
+  };
+
+  services.hyprpolkitagent = {
+    enable = true;
+    package = hypr.hyprpolkitagent;
+  };
+
+  services.hyprlauncher = {
+    enable = true;
+    package = hypr.hyprlauncher;
+  };
+
   home.packages = [
-    inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.awww
+    hypr.hyprpwcenter
+    inputs.hyprscreenshot.packages.${system}.hyprscreenshot
     pkgs.libnotify
-    pkgs.lxqt.lxqt-policykit
     pkgs.networkmanagerapplet
-    pkgs.pavucontrol
     pkgs.wl-clipboard
   ];
 }

@@ -11,11 +11,10 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    awww = {
-      url = "git+https://codeberg.org/LGFae/awww";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "";
-    };
+    # No nixpkgs follows on the hypr inputs: keeps hyprland.cachix.org hits.
+    hyprnix.url = "github:hyprwm/hyprnix";
+    # ponytail: not in hyprnix yet; move to hyprnix.packages once it lands there.
+    hyprscreenshot.url = "github:hyprwm/hyprscreenshot";
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -87,7 +87,7 @@ _: {
               ""
             ];
           };
-          on-click = "pavucontrol";
+          on-click = "hyprpwcenter";
         };
       };
     };

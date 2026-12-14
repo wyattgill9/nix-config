@@ -7,17 +7,16 @@ _: {
     extraConfig = ''
       local fileManager = "thunar"
       local mainMod     = "SUPER"
-      local menu        = "rofi -show drun -theme ~/.config/rofi/config.rasi"
+      local menu        = "hyprlauncher"
+      local shot        = "hyprscreenshot -n"
       local terminal    = "ghostty"
       local screen      = "desc:ASUSTek COMPUTER INC VG279QM R8LMQS123686"
 
       hl.monitor({ output = screen, mode = "1920x1080@240", position = "1440x740", scale = 1 })
 
       hl.on("hyprland.start", function()
-        hl.exec_cmd("awww-daemon")
         hl.exec_cmd("waybar")
         hl.exec_cmd("fcitx5 -d")
-        hl.exec_cmd("lxqt-policykit-agent")
       end)
 
       for i = 1, 6 do
@@ -43,6 +42,12 @@ _: {
       hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
       hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
       hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
+      -- Screenshots land in $XDG_SCREENSHOTS_DIR or ~/Pictures/Screenshots.
+      hl.bind("Print", hl.dsp.exec_cmd(shot)) -- select + annotate
+      hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. " -m DP-1 --action copy,save")) -- main monitor
+      hl.bind("CTRL + Print", hl.dsp.exec_cmd(shot .. " -a --action copy,save")) -- all monitors
+      hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(shot .. " -d round,shadow")) -- select, decorated
 
       hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
       hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

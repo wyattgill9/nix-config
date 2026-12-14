@@ -1,4 +1,10 @@
-_: {
+{
+  inputs,
+  pkgs,
+  ...
+}: let
+  hypr = inputs.hyprnix.packages.${pkgs.stdenv.hostPlatform.system};
+in {
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -38,7 +44,11 @@ _: {
 
     fish.enable = true;
 
-    hyprland.enable = true;
+    hyprland = {
+      enable = true;
+      package = hypr.hyprland;
+      portalPackage = hypr.xdg-desktop-portal-hyprland;
+    };
 
     nix-ld.enable = true;
   };

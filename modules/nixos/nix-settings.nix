@@ -28,9 +28,13 @@
       flake-registry = "";
 
       # cache.nixos.org and its key are NixOS defaults.
-      substituters = ["https://cache.numtide.com"];
+      substituters = [
+        "https://cache.numtide.com"
+        "https://hyprland.cachix.org"
+      ];
       trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "hyprland.cachix.org-1:a7pgxzMc7ab0ec7j5I5AhQbQoeL3Tcgwvw3e7CPlYPM="
       ];
 
       trusted-users = ["@wheel"];

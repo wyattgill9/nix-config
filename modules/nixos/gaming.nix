@@ -37,5 +37,6 @@
 
   environment.systemPackages = [
     pkgs.dualsensectl
+    pkgs.heroic
   ];
 }
